@@ -303,39 +303,95 @@ ul {
     font-weight: 500;
 }
 
-/* Projects */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--spacing-lg);
+/* Publications */
+.publications-platforms {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
 }
 
-.project-card {
+.publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.publication-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    padding: var(--spacing-lg);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: box-shadow 0.2s ease;
 }
 
-.project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.publication-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.project-card h3 {
-    font-size: 1.25rem;
+.publication-type {
+    flex-shrink: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    height: fit-content;
+}
+
+.publication-type[data-type="paper"] {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-primary);
+}
+
+.publication-type[data-type="talk"] {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.publication-content {
+    flex-grow: 1;
+}
+
+.publication-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.publication-authors {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.25rem;
+}
+
+.publication-venue {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    font-style: italic;
     margin-bottom: var(--spacing-sm);
 }
 
-.project-card p {
-    color: var(--color-text-light);
-    margin-bottom: var(--spacing-md);
-}
-
-.project-links {
+.publication-links {
     display: flex;
     gap: var(--spacing-sm);
+}
+
+.publication-links a {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-text-light);
+    transition: all 0.2s ease;
+}
+
+.publication-links a:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 /* Buttons */
@@ -444,6 +500,10 @@ ul {
     .section-title {
         font-size: 1.5rem;
         margin-bottom: var(--spacing-lg);
+    }
+
+    .publication-item {
+        flex-direction: column;
     }
 
     .contact-links {
