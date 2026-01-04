@@ -95,32 +95,107 @@ ul {
     color: var(--color-primary);
 }
 
-/* Hero */
-.hero {
+/* Top Section - Hero + About + Skills combined */
+.top-section {
     min-height: 100vh;
+    padding-top: 80px;
+    padding-bottom: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
-    padding-top: 60px;
 }
 
-.hero-content h1 {
-    font-size: 3rem;
+.top-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+/* Profile Area (Left side) */
+.profile-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.profile-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.profile-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+.about-area h2 {
+    font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: var(--spacing-md);
+    color: var(--color-text);
 }
 
-.hero-subtitle {
-    font-size: 1.5rem;
-    color: var(--color-primary);
-    margin-bottom: var(--spacing-md);
-}
-
-.hero-description {
-    font-size: 1.125rem;
+.about-area p {
     color: var(--color-text-light);
+    line-height: 1.8;
+}
+
+/* Skills Area (Right side) */
+.skills-area h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Category colors */
+.skill-tag[data-category="language"] {
+    border-color: var(--color-primary);
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.skill-tag[data-category="ml"] {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.skill-tag[data-category="data"] {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.skill-tag[data-category="viz"] {
+    border-color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.skill-tag[data-category="tool"] {
+    border-color: #6b7280;
+    background: rgba(107, 114, 128, 0.08);
 }
 
 /* Sections */
@@ -128,53 +203,15 @@ ul {
     padding: var(--spacing-xl) 0;
 }
 
-.section:nth-child(even) {
+.section:nth-child(odd) {
     background-color: var(--color-bg-alt);
 }
 
 .section-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 700;
     text-align: center;
-    margin-bottom: var(--spacing-xl);
-}
-
-/* About */
-.about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 1.125rem;
-    color: var(--color-text-light);
-}
-
-/* Skills */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--spacing-lg);
-}
-
-.skill-card {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    padding: var(--spacing-lg);
-    text-align: center;
-}
-
-.skill-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: var(--spacing-md);
-    color: var(--color-primary);
-}
-
-.skill-card ul {
-    color: var(--color-text-light);
-}
-
-.skill-card li {
-    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-lg);
 }
 
 /* Projects */
@@ -294,12 +331,21 @@ ul {
         display: none;
     }
 
-    .hero-content h1 {
+    .top-section {
+        padding-top: 70px;
+    }
+
+    .top-layout {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .profile-header h1 {
         font-size: 2rem;
     }
 
-    .hero-subtitle {
-        font-size: 1.25rem;
+    .profile-subtitle {
+        font-size: 1rem;
     }
 
     .section {
