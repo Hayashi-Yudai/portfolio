@@ -14,7 +14,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Header scroll effect
 const header = document.querySelector('.header');
-let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
@@ -24,8 +23,6 @@ window.addEventListener('scroll', () => {
     } else {
         header.style.boxShadow = 'none';
     }
-
-    lastScroll = currentScroll;
 });
 
 // Intersection Observer for fade-in animation

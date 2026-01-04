@@ -394,33 +394,6 @@ ul {
     color: var(--color-primary);
 }
 
-/* Buttons */
-.btn {
-    display: inline-block;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    border-radius: 4px;
-    font-weight: 500;
-    transition: background-color 0.2s ease;
-}
-
-.btn:hover {
-    background-color: var(--color-primary-dark);
-    color: var(--color-bg);
-}
-
-.btn-outline {
-    background-color: transparent;
-    color: var(--color-primary);
-    border: 1px solid var(--color-primary);
-}
-
-.btn-outline:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-}
-
 /* Career Timeline */
 .timeline {
     position: relative;
